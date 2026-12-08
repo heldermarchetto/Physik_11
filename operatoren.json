@@ -575,6 +575,321 @@
    "hinweis": "Wird der Schutz mit der Isolation durch die Reifen begründet, keine BE für Punkt 2."
   },
   {
+   "id": "M1",
+   "thema": "Magnetfeld",
+   "kap": "magnet",
+   "op": "Vergleichen",
+   "afb": "II",
+   "be": 4,
+   "min": 7,
+   "frage": "Vergleichen Sie das magnetische Feld eines Stabmagneten mit dem elektrischen Feld eines Dipols (zwei ungleichnamige Punktladungen).",
+   "eh": [
+    [
+     "Gemeinsamkeit: Die Feldlinienbilder außerhalb sehen ähnlich aus (Linien laufen von einem Pol bzw. einer Ladung zum anderen; Dichte zeigt die Feldstärke).",
+     1
+    ],
+    [
+     "Unterschied: Elektrische Feldlinien beginnen bei + und enden bei − (Quellenfeld); magnetische Feldlinien sind geschlossen und verlaufen im Magneten weiter vom Süd- zum Nordpol.",
+     1
+    ],
+    [
+     "Unterschied: Es gibt einzelne elektrische Ladungen, aber keine magnetischen Monopole (Zerteilen eines Magneten ergibt wieder Dipole).",
+     1
+    ],
+    [
+     "Unterschied, z. B.: Das elektrische Feld übt auf ruhende Ladungen eine Kraft aus, das magnetische nur auf bewegte Ladungen bzw. Magnete.",
+     1
+    ]
+   ],
+   "hinweis": "Gemeinsamkeiten UND Unterschiede sind für volle BE nötig."
+  },
+  {
+   "id": "M2",
+   "thema": "Magnetfeld",
+   "kap": "magnet",
+   "op": "Beschreiben",
+   "afb": "I–II",
+   "be": 4,
+   "min": 7,
+   "frage": "Beschreiben Sie ein Experiment, mit dem man die magnetische Flussdichte B eines homogenen Magnetfelds bestimmen kann (Stromwaage).",
+   "eh": [
+    [
+     "Aufbau: Ein Leiterstück (bzw. eine Leiterschleife) der Länge s hängt an einem Kraftmesser so im homogenen Feld (z. B. zwischen Polschuhen), dass es senkrecht zu den Feldlinien verläuft.",
+     1
+    ],
+    [
+     "Durch den Leiter fließt ein Strom I aus einem Netzgerät; die Stromstärke wird gemessen.",
+     1
+    ],
+    [
+     "Gemessen wird die Kraft F auf das Leiterstück für verschiedene Stromstärken (und ggf. Leiterlängen).",
+     1
+    ],
+    [
+     "Auswertung: F ~ I und F ~ s, der Quotient F/(I·s) ist konstant und ergibt B = F/(I·s) in Tesla.",
+     1
+    ]
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "M3",
+   "thema": "Teilchen im B-Feld",
+   "kap": "lorentz",
+   "op": "Erklären",
+   "afb": "II",
+   "be": 3,
+   "min": 6,
+   "frage": "Ein Elektron tritt senkrecht zu den Feldlinien in ein homogenes Magnetfeld ein. Erklären Sie, warum es sich auf einer Kreisbahn bewegt und warum sich dabei seine kinetische Energie nicht ändert.",
+   "eh": [
+    [
+     "Auf das Elektron wirkt die Lorentzkraft F = e·v·B, die stets senkrecht zur Geschwindigkeit (und zu B) steht.",
+     1
+    ],
+    [
+     "Die Kraft ändert nur die Richtung, nicht den Betrag der Geschwindigkeit; sie ist im Betrag konstant und wirkt als Zentripetalkraft → Kreisbahn.",
+     1
+    ],
+    [
+     "Da Kraft und Bewegungsrichtung senkrecht zueinander stehen, verrichtet das Feld keine Arbeit (W = F·s·cos 90° = 0) → E_kin bleibt konstant.",
+     1
+    ]
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "M4",
+   "thema": "Teilchen im B-Feld",
+   "kap": "lorentz",
+   "op": "Beschreiben",
+   "afb": "I–II",
+   "be": 5,
+   "min": 8,
+   "frage": "Beschreiben Sie Aufbau und Funktionsweise eines Fadenstrahlrohrs und geben Sie an, wie man damit die spezifische Ladung e/m des Elektrons bestimmt.",
+   "eh": [
+    [
+     "Glaskolben mit Gas (z. B. Wasserstoff) unter geringem Druck; darin eine Elektronenkanone (Glühkathode und Anode), die Elektronen mit der Spannung U_B beschleunigt.",
+     1
+    ],
+    [
+     "Zwei Helmholtz-Spulen erzeugen ein homogenes Magnetfeld senkrecht zur Flugrichtung; B ist über den Spulenstrom einstellbar.",
+     1
+    ],
+    [
+     "Die Elektronen regen das Gas zum Leuchten an, sodass die Kreisbahn sichtbar wird; ihr Durchmesser wird (z. B. mit Leuchtmarken) gemessen.",
+     1
+    ],
+    [
+     "Gemessen werden U_B, B (bzw. Spulenstrom) und der Bahnradius r.",
+     1
+    ],
+    [
+     "Auswertung: e·U = ½·m·v² und e·v·B = m·v²/r ergeben e/m = 2U/(B²·r²).",
+     1
+    ]
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "M5",
+   "thema": "Teilchen im B-Feld",
+   "kap": "lorentz",
+   "op": "Erläutern",
+   "afb": "II",
+   "be": 4,
+   "min": 7,
+   "frage": "Erläutern Sie den Einfluss der Flussdichte B, der Masse m und der Geschwindigkeit v auf den Bahnradius geladener Teilchen im homogenen Magnetfeld.",
+   "eh": [
+    [
+     "Ansatz: Lorentzkraft = Zentripetalkraft, q·v·B = m·v²/r ⇒ r = m·v/(q·B).",
+     1
+    ],
+    [
+     "Größeres B: größere Lorentzkraft, stärkere Krümmung → kleinerer Radius (r ~ 1/B).",
+     1
+    ],
+    [
+     "Größere Masse: größere Trägheit, nötige Zentripetalkraft größer → größerer Radius (r ~ m).",
+     1
+    ],
+    [
+     "Größere Geschwindigkeit: Zentripetalkraft wächst mit v², Lorentzkraft nur mit v → größerer Radius (r ~ v); z. B. im Fadenstrahlrohr bei höherer Beschleunigungsspannung.",
+     1
+    ]
+   ],
+   "hinweis": "„Erläutern“ verlangt neben der Formel eine physikalische Begründung bzw. ein Beispiel; reine Proportionalitäten ohne Begründung: höchstens 2 BE."
+  },
+  {
+   "id": "I1",
+   "thema": "Induktion",
+   "kap": "ind",
+   "op": "Erklären",
+   "afb": "II",
+   "be": 4,
+   "min": 7,
+   "frage": "Ein Stabmagnet wird schnell auf einen leicht beweglich aufgehängten, geschlossenen Aluminiumring zubewegt und danach wieder herausgezogen. Anschließend wird der Versuch mit einem Ring mit Schlitz wiederholt. Erklären Sie die Beobachtungen.",
+   "eh": [
+    [
+     "Beim Annähern nimmt der magnetische Fluss durch den Ring zu, beim Herausziehen ab → im Ring wird eine Spannung induziert.",
+     1
+    ],
+    [
+     "Im geschlossenen Ring fließt ein Induktionsstrom, dessen Magnetfeld nach der Lenz’schen Regel der Flussänderung entgegenwirkt.",
+     1
+    ],
+    [
+     "Folge: Beim Annähern wird der Ring abgestoßen (gleichnamige Pole), beim Herausziehen angezogen – er folgt dem Magneten.",
+     1
+    ],
+    [
+     "Beim Ring mit Schlitz wird zwar eine Spannung induziert, aber es fließt kein Strom → keine Kraft, der Ring bleibt in Ruhe.",
+     1
+    ]
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "I2",
+   "thema": "Induktion",
+   "kap": "ind",
+   "op": "Vergleichen",
+   "afb": "II",
+   "be": 4,
+   "min": 7,
+   "frage": "Eine offene und eine kurzgeschlossene rechteckige Leiterschleife werden jeweils mit konstanter Geschwindigkeit senkrecht zu den Feldlinien aus einem homogenen Magnetfeld gezogen. Vergleichen Sie die auftretenden Kräfte und erklären Sie den Unterschied mit der Lenz’schen Regel.",
+   "eh": [
+    [
+     "In beiden Schleifen wirkt auf die bewegten Elektronen im Leiterstück im Feld die Lorentzkraft; es wird dieselbe Spannung induziert (Ladungstrennung).",
+     1
+    ],
+    [
+     "In der offenen Schleife fließt kein Strom → keine Kraft auf den Leiter, man muss (abgesehen von Reibung) keine Kraft aufwenden.",
+     1
+    ],
+    [
+     "In der kurzgeschlossenen Schleife fließt ein Induktionsstrom; auf das stromdurchflossene Leiterstück im Feld wirkt die Kraft F = I·b·B.",
+     1
+    ],
+    [
+     "Nach der Lenz’schen Regel wirkt diese Kraft der Bewegung (Ursache) entgegen → man muss Arbeit verrichten, die in elektrische Energie/Wärme umgewandelt wird (Energieerhaltung).",
+     1
+    ]
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "I3",
+   "thema": "Induktion",
+   "kap": "ind",
+   "op": "Beschreiben",
+   "afb": "I–II",
+   "be": 4,
+   "min": 7,
+   "frage": "Eine rechteckige Leiterschleife wird mit konstanter Geschwindigkeit vollständig durch ein scharf begrenztes, homogenes Magnetfeld bewegt, das breiter als die Schleife ist. Beschreiben Sie den zeitlichen Verlauf des magnetischen Flusses und der Induktionsspannung.",
+   "eh": [
+    [
+     "Außerhalb des Feldes: Φ = 0 und U = 0.",
+     1
+    ],
+    [
+     "Eintauchen: Φ nimmt linear zu; es entsteht eine konstante Induktionsspannung.",
+     1
+    ],
+    [
+     "Ganz im Feld: Φ bleibt konstant (maximal); U = 0, obwohl sich die Schleife bewegt.",
+     1
+    ],
+    [
+     "Austreten: Φ nimmt linear ab; konstante Spannung gleichen Betrags mit umgekehrtem Vorzeichen.",
+     1
+    ]
+   ],
+   "hinweis": "Eine korrekte Beschreibung über die Fläche (A wächst/bleibt/sinkt) ist gleichwertig."
+  },
+  {
+   "id": "I4",
+   "thema": "Induktion",
+   "kap": "ind",
+   "op": "Erklären",
+   "afb": "II",
+   "be": 4,
+   "min": 7,
+   "frage": "Erklären Sie, warum eine gleichmäßig im homogenen Magnetfeld rotierende Leiterschleife eine sinusförmige Wechselspannung liefert. Geben Sie an, in welcher Stellung die Spannung maximal ist.",
+   "eh": [
+    [
+     "Bei der Drehung ändert sich der Winkel α = ω·t zwischen Feld und Flächennormale; der Fluss ist Φ = B·A·cos(ω·t).",
+     1
+    ],
+    [
+     "Nach dem Induktionsgesetz ist U proportional zur Änderungsrate von Φ; die Änderungsrate einer Kosinusfunktion ist sinusförmig → U = U₀·sin(ω·t).",
+     1
+    ],
+    [
+     "Maximal ist |U|, wenn die Schleifenebene parallel zu den Feldlinien steht (Φ = 0, aber Φ ändert sich am schnellsten); null, wenn sie senkrecht steht.",
+     1
+    ],
+    [
+     "Angabe, z. B. U₀ = N·B·A·ω bzw. Frequenz der Spannung = Drehfrequenz.",
+     1
+    ]
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "I5",
+   "thema": "Induktion",
+   "kap": "ind",
+   "op": "Erläutern",
+   "afb": "II",
+   "be": 4,
+   "min": 7,
+   "frage": "Erläutern Sie Aufbau und Funktionsweise eines kontaktlosen Ladegeräts (z. B. für eine elektrische Zahnbürste) mithilfe des Induktionsgesetzes.",
+   "eh": [
+    [
+     "Ladestation: Spule (Primärspule), durch die ein Wechselstrom fließt → zeitlich veränderliches Magnetfeld.",
+     1
+    ],
+    [
+     "Im Gerät befindet sich eine zweite Spule (Sekundärspule), die von diesem Feld durchsetzt wird; die Flussänderung induziert eine Wechselspannung.",
+     1
+    ],
+    [
+     "Die induzierte Spannung wird gleichgerichtet und lädt den Akku; die Energie wird ohne elektrischen Kontakt über das Magnetfeld übertragen (Prinzip des Transformators).",
+     1
+    ],
+    [
+     "Veranschaulichung/Zusatz, z. B.: Mit Gleichstrom ginge es nicht (konstantes Feld); großer Abstand oder schlechte Ausrichtung verringert den Fluss durch die Sekundärspule und den Wirkungsgrad.",
+     1
+    ]
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "I6",
+   "thema": "Induktion",
+   "kap": "ind",
+   "op": "Überprüfen",
+   "afb": "III",
+   "be": 3,
+   "min": 6,
+   "frage": "Ein Schüler behauptet: „Wenn man einen sehr starken Magneten in eine Spule legt, misst man an der Spule eine große Spannung – je stärker der Magnet, desto größer die Spannung.“ Überprüfen Sie diese Aussage.",
+   "eh": [
+    [
+     "Nach dem Induktionsgesetz wird nur bei einer Änderung des magnetischen Flusses eine Spannung induziert (U = −N·ΔΦ/Δt).",
+     1
+    ],
+    [
+     "Liegt der Magnet ruhig in der Spule, ändert sich Φ nicht → U = 0, egal wie stark der Magnet ist. Die Aussage ist (so) falsch.",
+     1
+    ],
+    [
+     "Richtigstellung: Ein stärkerer Magnet führt nur beim Hinein- oder Herausbewegen zu einer größeren Flussänderung und damit zu einer größeren Spannung (bei gleicher Geschwindigkeit).",
+     1
+    ]
+   ],
+   "hinweis": ""
+  },
+  {
    "id": "FH1",
    "thema": "Franck-Hertz",
    "kap": "q12",
