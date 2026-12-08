@@ -159,6 +159,24 @@ table.simt td{padding:2px 10px}
 td.qq{font-size:15px;max-width:520px}td.qq .fbox{font-size:16px;padding:4px 8px;margin:4px 0}
 .lksol{background:#f3e8ff;border:2px solid #a855f7;border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15px}
 @media (max-width:760px){.two{grid-template-columns:1fr}}
+/* ✍️ Operatoren */
+.opb{display:inline-block;background:#1d2433;color:#fff;border-radius:8px;padding:1px 9px;font-size:14px;font-weight:700;margin-right:4px}
+.opdef{background:#f8fafc;border-left:4px solid #64748b;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:15px}
+.opfilter{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}.opfilter select{font:inherit;padding:4px 8px;border-radius:8px}
+.oplist{display:grid;gap:8px}
+.opitem{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer}
+.opitem:hover{border-color:#94a3b8}.opitem.done{background:#f0fdf4;border-color:#bbf7d0}
+.opid{font-weight:800;font-size:18px;color:#475569}.optxt{font-size:15px;color:#334155}.opst{font-size:15px;white-space:nowrap}
+.opcard textarea{width:100%;box-sizing:border-box;font-size:17px;line-height:1.5;font-family:inherit;padding:10px 12px;border:2px solid #c7d2fe;border-radius:12px;margin:6px 0;resize:vertical}
+.optimer{font-size:15px;color:var(--muted)}
+.opv{border-top:1px dashed var(--line);padding:8px 0}
+.opeigen{background:#f8fafc;border-radius:10px;padding:8px 12px;font-size:15px;margin:4px 0;white-space:normal}
+.opwait{background:#fef9c3;border-radius:10px;padding:8px 12px;margin:4px 0}
+.opres{background:#EEF4FF;border-left:4px solid #2F6FD0;border-radius:10px;padding:8px 12px;margin:4px 0;line-height:1.45}
+.opbe{font-size:20px;font-weight:800;margin-bottom:4px}
+.opeh{background:#f0fdf4;border:2px solid #86efac;border-radius:12px;padding:8px 14px;margin-top:10px}.opeh h4{margin:4px 0}.opeh li{margin:6px 0}
+table.optab td{text-align:left}
+@media (max-width:600px){.opitem{grid-template-columns:40px 1fr}.opst{grid-column:2}}
 </style>
 </head>
 <body>
@@ -519,6 +537,7 @@ const Cloud=(function(){
     configured:()=>!!server,
     user:()=>login,
     ki:()=>login&&server?call(login.s,Object.assign(base(),{action:'ki'})):Promise.resolve(null),   // KI-Rückmeldung zu Heft-Fotos
+    aktion:(a,extra)=>login&&server?call(login.s,Object.assign(base(),extra||{},{action:a})):Promise.resolve(null),   // weitere Server-Aktionen (z. B. Operator-Aufgaben)
     gruppe:()=>gruppe,
     partnerNamen:()=>others().map(m=>m.name),
     renderGroup,
@@ -785,6 +804,7 @@ const KAP = [
   { id: 'magnet', tab: '🧲 Magnetfeld', bald: true },
   { id: 'ind', tab: '🔄 Induktion', bald: true },
   { id: 'anw', tab: '🏭 Anwendungen', need: 12 },
+  { id: 'op', tab: '✍️ Operatoren' },
   { id: 'formel', tab: '🧮 Formeltraining' },
   { id: 'tests', tab: '📝 Tests' },
   { id: 'hist', tab: '📊 Meine Ergebnisse' }
@@ -1201,6 +1221,186 @@ function simMillikan(onUse) {
   return box;
 }
 
+const OPBANK = {"version": 1, "titel": "Operatoren-Training Physik (Oberstufe)", "operatoren": {"Nennen": {"afb": "I", "def": "Elemente, Sachverhalte, Begriffe oder Daten ohne Erläuterung aufzählen."}, "Angeben": {"afb": "I", "def": "Elemente, Sachverhalte, Begriffe, Daten oder Formeln ohne Erläuterung und Begründung aufzählen bzw. hinschreiben."}, "Wiedergeben": {"afb": "I", "def": "Bekannte Inhalte (Gesetze, Definitionen, Abläufe) mit eigenen Worten fachsprachlich richtig darstellen."}, "Beschreiben": {"afb": "I–II", "def": "Strukturen, Sachverhalte, Abläufe oder Versuche strukturiert, vollständig und fachsprachlich richtig mit eigenen Worten darstellen – ohne Begründung."}, "Zusammenfassen": {"afb": "I–II", "def": "Das Wesentliche in konzentrierter, geordneter Form fachsprachlich wiedergeben."}, "Erklären": {"afb": "II", "def": "Einen Sachverhalt nachvollziehbar und verständlich machen, indem man ihn auf Regeln, Gesetzmäßigkeiten und Ursachen zurückführt."}, "Erläutern": {"afb": "II", "def": "Einen Sachverhalt erklären und durch zusätzliche Informationen, Beispiele oder Veranschaulichungen verständlich machen."}, "Begründen": {"afb": "II–III", "def": "Einen Sachverhalt oder eine Aussage auf Regeln, Gesetzmäßigkeiten bzw. kausale Beziehungen zurückführen."}, "Analysieren": {"afb": "II–III", "def": "Wichtige Bestandteile, Eigenschaften oder Zusammenhänge auf eine bestimmte Fragestellung hin herausarbeiten."}, "Vergleichen": {"afb": "II", "def": "Gemeinsamkeiten, Ähnlichkeiten und Unterschiede kriteriengeleitet ermitteln und darstellen."}, "Einordnen": {"afb": "II", "def": "Einen Sachverhalt mit Erläuterungen in einen vorgegebenen oder selbst gewählten Zusammenhang stellen."}, "Überprüfen": {"afb": "III", "def": "Sachverhalte oder Aussagen an Fakten, Gesetzen oder innerer Logik messen und eventuelle Widersprüche aufdecken; Ergebnis klar formulieren."}, "Beurteilen": {"afb": "III", "def": "Zu einem Sachverhalt ein selbstständiges Urteil unter Verwendung von Fachwissen und Fachmethoden formulieren und begründen."}, "Stellung nehmen": {"afb": "III", "def": "Wie „beurteilen“, zusätzlich mit einer begründeten eigenen Position bzw. Wertung."}}, "aufgaben": [{"id": "F1", "thema": "Ladung & Feld", "kap": "feld", "op": "Nennen", "afb": "I", "be": 3, "min": 6, "frage": "Nennen Sie drei grundlegende Eigenschaften der elektrischen Ladung.", "eh": [["Es gibt zwei Ladungsarten (positiv/negativ); gleichnamige Ladungen stoßen sich ab, ungleichnamige ziehen sich an.", 1], ["Ladung ist gequantelt: Jede Ladung ist ein ganzzahliges Vielfaches der Elementarladung e (Q = n·e).", 1], ["Ladung ist eine Erhaltungsgröße (Ladung wird nur getrennt/verschoben, nicht erzeugt oder vernichtet).", 1]], "hinweis": "Je 1 BE für eine richtige Eigenschaft. Gleichwertig zählt z. B. auch: „Ladung ist an Materie (Elektronen, Protonen) gebunden“ oder „Ladung ist Ursache eines elektrischen Feldes“. Höchstens 3 BE."}, {"id": "F2", "thema": "Ladung & Feld", "kap": "feld", "op": "Beschreiben", "afb": "I–II", "be": 4, "min": 7, "frage": "Ein isoliert aufgestellter, ungeladener Metallkörper soll mithilfe eines negativ geladenen Kunststoffstabes <b>positiv</b> geladen werden, ohne dass der Stab ihn berührt. Beschreiben Sie das Vorgehen.", "eh": [["Stab nähern: Die freien Elektronen im Metall werden abgestoßen und sammeln sich auf der vom Stab abgewandten Seite (Influenz); die zugewandte Seite wird positiv.", 1], ["Während der Stab in der Nähe bleibt, wird der Metallkörper kurz geerdet (z. B. mit dem Finger berührt); Elektronen fließen zur Erde ab.", 1], ["Zuerst die Erdung lösen, erst danach den Stab entfernen (Reihenfolge!).", 1], ["Ergebnis: Der Körper hat Elektronenmangel, ist also positiv geladen; die Ladung verteilt sich auf seiner Oberfläche.", 1]], "hinweis": "Der Operator „beschreiben“ verlangt eine geordnete Schrittfolge in Fachsprache. Fehlt die richtige Reihenfolge (Erdung vor dem Entfernen des Stabes lösen), keine BE für Punkt 3."}, {"id": "F3", "thema": "Ladung & Feld", "kap": "feld", "op": "Erklären", "afb": "II", "be": 3, "min": 6, "frage": "Erklären Sie, warum ein negativ geladener Kunststoffstab kleine, <b>ungeladene</b> Papierschnipsel anzieht.", "eh": [["Papier ist ein Isolator: Es gibt keine frei beweglichen Elektronen; die Moleküle werden im Feld des Stabes polarisiert (zu Dipolen verformt bzw. ausgerichtet).", 1], ["Dadurch liegt auf der dem Stab zugewandten Seite ein positiver, auf der abgewandten Seite ein negativer Ladungsschwerpunkt.", 1], ["Die Kraft nimmt mit dem Abstand ab (inhomogenes Feld, Coulombkraft ~ 1/r²): Die Anziehung auf die nähere positive Seite ist größer als die Abstoßung der weiter entfernten negativen Seite → resultierende Anziehung.", 1]], "hinweis": "Wird Influenz (Elektronen wandern) statt Polarisation genannt, für Punkt 1 keine BE. Ohne Begründung über die Abstandsabhängigkeit keine BE für Punkt 3."}, {"id": "F4", "thema": "Ladung & Feld", "kap": "feld", "op": "Vergleichen", "afb": "II", "be": 4, "min": 7, "frage": "Vergleichen Sie das elektrische Feld einer Punktladung mit dem Gravitationsfeld der Erde (außerhalb der Erde).", "eh": [["Gemeinsamkeit: Beide sind Radialfelder; die Feldstärke nimmt mit 1/r² ab.", 1], ["Gemeinsamkeit: Die Feldstärke ist als Kraft pro Probegröße definiert: E = F/q bzw. g = F/m.", 1], ["Unterschied: Es gibt zwei Ladungsarten, elektrische Kräfte können anziehen und abstoßen; die Gravitation wirkt nur anziehend.", 1], ["Unterschied: z. B. elektrische Kräfte sind um viele Größenordnungen stärker, elektrische Felder lassen sich abschirmen (Faraday-Käfig), Gravitationsfelder nicht.", 1]], "hinweis": "Für volle BE müssen Gemeinsamkeiten UND Unterschiede genannt werden. Andere richtige Unterschiede (z. B. Feldlinien beginnen bei + und enden bei −) zählen gleichwertig."}, {"id": "C1", "thema": "Coulomb & Radialfeld", "kap": "coulomb", "op": "Angeben", "afb": "I", "be": 2, "min": 4, "frage": "Geben Sie das Coulomb’sche Gesetz an und benennen Sie die darin vorkommenden Größen mit ihren Einheiten.", "eh": [["F = 1/(4π·ε₀) · Q₁·Q₂ / r² (Betrag der Kraft zwischen zwei Punktladungen).", 1], ["Größen: F Kraft in N; Q₁, Q₂ Ladungen in C; r Abstand der Ladungs-Mittelpunkte in m; ε₀ elektrische Feldkonstante ≈ 8,85·10⁻¹² A·s/(V·m).", 1]], "hinweis": "Punkt 2 nur, wenn alle Größen richtig benannt sind (Einheit von ε₀ darf fehlen, wenn der Name stimmt)."}, {"id": "C2", "thema": "Coulomb & Radialfeld", "kap": "coulomb", "op": "Überprüfen", "afb": "III", "be": 4, "min": 7, "frage": "Eine Mitschülerin behauptet: „Wenn man beide Ladungen halbiert und gleichzeitig ihren Abstand halbiert, bleibt die Coulombkraft gleich.“ Überprüfen Sie diese Aussage.", "eh": [["Ansatz über die Proportionalität F ~ Q₁·Q₂/r² (oder Rechnung mit dem Coulomb’schen Gesetz).", 1], ["Halbieren beider Ladungen: Faktor ½·½ = ¼.", 1], ["Halbieren des Abstands: Faktor 1/(½)² = 4.", 1], ["Gesamtfaktor ¼ · 4 = 1: Die Aussage ist richtig (klar formuliertes Ergebnis).", 1]], "hinweis": "Ein bloßes „stimmt“ ohne nachvollziehbare Begründung erhält höchstens 1 BE."}, {"id": "P1", "thema": "Spannung & Potenzial", "kap": "pot", "op": "Erläutern", "afb": "II", "be": 4, "min": 7, "frage": "Erläutern Sie den Begriff <i>Äquipotenzialfläche</i> am Beispiel des homogenen Feldes eines Plattenkondensators.", "eh": [["Äquipotenzialfläche: Fläche, auf der alle Punkte dasselbe Potenzial haben; beim Verschieben einer Ladung auf ihr wird keine Arbeit verrichtet.", 1], ["Äquipotenzialflächen stehen überall senkrecht auf den Feldlinien.", 1], ["Im Plattenkondensator sind es Ebenen parallel zu den Platten; das Potenzial ändert sich linear mit dem Abstand (φ = E·x).", 1], ["Veranschaulichung/Beispiel, z. B.: Bei U = 100 V hat die Ebene genau in der Mitte das Potenzial 50 V (bezogen auf die negative Platte) oder Vergleich mit Höhenlinien einer Landkarte.", 1]], "hinweis": "„Erläutern“ verlangt ein Beispiel oder eine Veranschaulichung; fehlt sie, keine BE für Punkt 4."}, {"id": "P2", "thema": "Spannung & Potenzial", "kap": "pot", "op": "Erklären", "afb": "II", "be": 3, "min": 6, "frage": "Ein Elektron wird in einem Plattenkondensator durch die Spannung U beschleunigt. Erklären Sie, warum seine kinetische Energie am Ende nicht vom Plattenabstand d abhängt.", "eh": [["Die vom Feld verrichtete Arbeit ist W = F·d = e·E·d.", 1], ["Im homogenen Feld gilt E = U/d, also W = e·U: Der Abstand kürzt sich heraus (E_kin = e·U).", 1], ["Anschaulich: Bei größerem Abstand ist die Feldstärke (Kraft) kleiner, der Beschleunigungsweg aber entsprechend länger – beides gleicht sich aus (Arbeit hängt nur von der Potenzialdifferenz ab).", 1]], "hinweis": ""}, {"id": "K1", "thema": "Kondensator", "kap": "kond", "op": "Beschreiben", "afb": "I–II", "be": 5, "min": 8, "frage": "Beschreiben Sie ein Experiment, mit dem man zeigen kann, dass die Ladung Q auf einem Kondensator proportional zur angelegten Spannung U ist. Gehen Sie auf Aufbau, Durchführung und Auswertung ein.", "eh": [["Aufbau: Plattenkondensator an einer regelbaren Spannungsquelle, Spannungsmessgerät parallel zum Kondensator.", 1], ["Ladungsmessung: Kondensator über ein Ladungsmessgerät (Messverstärker als Coulombmeter) entladen – alternativ I(t) beim Entladen messen und Q als Fläche unter der Kurve bestimmen.", 1], ["Durchführung: Q für mehrere verschiedene Spannungen messen; Plattenabstand und Plattenfläche bleiben dabei konstant.", 1], ["Auswertung: Q-U-Diagramm zeichnen; die Messpunkte liegen auf einer Ursprungsgeraden.", 1], ["Folgerung: Q/U ist konstant, also Q ~ U; der Quotient ist die Kapazität C = Q/U.", 1]], "hinweis": "Bei „beschreiben“ eines Experiments: Aufbau, Durchführung und Auswertung müssen erkennbar sein. Eine nicht passende Messmethode für Q gibt für Punkt 2 keine BE."}, {"id": "K2", "thema": "Kondensator", "kap": "kond", "op": "Erklären", "afb": "II", "be": 4, "min": 7, "frage": "Ein geladener Plattenkondensator wird von der Spannungsquelle getrennt. Anschließend wird der Plattenabstand vergrößert. Erklären Sie, wie sich Ladung, Feldstärke und Spannung ändern.", "eh": [["Ladung Q bleibt konstant, da der Kondensator von der Quelle getrennt ist (keine Ladung kann zu- oder abfließen).", 1], ["Feldstärke E bleibt konstant: E = Q/(ε₀·A) hängt nur von der Flächenladungsdichte ab, nicht vom Abstand.", 1], ["Spannung U = E·d wächst proportional zum Abstand.", 1], ["Schlüssige Begründung bzw. Bestätigung, z. B. über C = ε₀·A/d (C wird kleiner) und U = Q/C (U wird größer).", 1]], "hinweis": "Nur Ergebnisse ohne Begründung: höchstens 2 BE."}, {"id": "K3", "thema": "Kondensator", "kap": "kond", "op": "Beurteilen", "afb": "III", "be": 4, "min": 7, "frage": "Ein Hersteller wirbt: „Mit unserem neuen Dielektrikum (ε<sub>r</sub> = 4) speichert derselbe Kondensator bei gleicher Spannung die vierfache Energie.“ Beurteilen Sie diese Aussage.", "eh": [["Kapazität mit Dielektrikum: C = ε₀·ε_r·A/d → bei gleicher Geometrie vierfache Kapazität.", 1], ["Energie E = ½·C·U²: bei gleicher Spannung vierfache Energie.", 1], ["Urteil: Die Aussage ist unter den genannten Bedingungen (gleiche Geometrie, gleiche Spannung) physikalisch richtig.", 1], ["Einschränkung/Abwägung, z. B.: Bei gleicher Ladung (Quelle getrennt) sinkt die Energie auf ein Viertel; die maximale Spannung hängt von der Durchschlagfestigkeit des Dielektrikums ab.", 1]], "hinweis": "„Beurteilen“ verlangt ein klar formuliertes, begründetes Urteil; ohne Urteil keine BE für Punkt 3."}, {"id": "R1", "thema": "Auf- und Entladen", "kap": "rc", "op": "Beschreiben", "afb": "I–II", "be": 4, "min": 7, "frage": "Ein ungeladener Kondensator wird über einen Widerstand R an eine Gleichspannung U₀ angeschlossen. Beschreiben Sie den zeitlichen Verlauf der Stromstärke I und der Kondensatorspannung U<sub>C</sub>.", "eh": [["Stromstärke: zu Beginn maximal (I₀ = U₀/R), dann exponentiell abnehmend gegen null.", 1], ["Kondensatorspannung: steigt von 0 an, zuerst schnell, dann immer langsamer, nähert sich asymptotisch U₀.", 1], ["Beide Verläufe sind Exponentialfunktionen mit der Zeitkonstante τ = R·C (nach τ ist U_C auf ca. 63 % von U₀ gestiegen).", 1], ["Nach etwa 5τ ist der Kondensator praktisch vollständig geladen, der Strom praktisch null.", 1]], "hinweis": ""}, {"id": "R2", "thema": "Auf- und Entladen", "kap": "rc", "op": "Erläutern", "afb": "II", "be": 4, "min": 7, "frage": "Erläutern Sie die Bedeutung der Zeitkonstante τ = R·C und wie man τ aus einem gemessenen Entladediagramm U(t) bestimmen kann.", "eh": [["τ ist die Zeit, nach der Spannung (bzw. Strom) beim Entladen auf 1/e ≈ 37 % des Anfangswertes gesunken ist.", 1], ["Erläuterung des Einflusses: Größeres R → kleinerer Strom → langsameres Entladen; größeres C → mehr Ladung → langsameres Entladen.", 1], ["Bestimmung: Im Diagramm die Zeit ablesen, bei der U auf 37 % von U₀ gefallen ist – oder Tangente bei t = 0 schneidet die t-Achse bei τ.", 1], ["Weitere Möglichkeit, z. B. Halbwertszeit ablesen (τ = T½/ln 2) oder ln U gegen t auftragen (Steigung −1/τ).", 1]], "hinweis": ""}, {"id": "T1", "thema": "Teilchen im E-Feld", "kap": "teil", "op": "Beschreiben", "afb": "I–II", "be": 5, "min": 8, "frage": "Beschreiben Sie den Aufbau und die Funktionsweise einer Elektronenstrahlröhre (Braun’sche Röhre).", "eh": [["Glühkathode: Elektronen treten durch den glühelektrischen Effekt aus.", 1], ["Beschleunigung durch die Anodenspannung zwischen Kathode und (Loch-)Anode; die Elektronen fliegen durch das Loch weiter.", 1], ["Wehneltzylinder (negativ gegenüber der Kathode) bündelt den Strahl bzw. regelt die Helligkeit.", 1], ["Zwei Paare Ablenkplatten (horizontal/vertikal) lenken den Strahl durch ein Querfeld ab.", 1], ["Leuchtschirm zeigt den Auftreffpunkt; der Glaskolben ist evakuiert, damit die Elektronen nicht mit Gasteilchen zusammenstoßen.", 1]], "hinweis": ""}, {"id": "T2", "thema": "Teilchen im E-Feld", "kap": "teil", "op": "Erklären", "afb": "II", "be": 4, "min": 7, "frage": "Ein Elektron tritt mit der Geschwindigkeit v₀ senkrecht zu den Feldlinien in das homogene Feld eines Plattenkondensators ein. Erklären Sie, warum es sich im Feld auf einer Parabelbahn bewegt.", "eh": [["Parallel zu den Platten (x-Richtung) wirkt keine Kraft: gleichförmige Bewegung, x = v₀·t.", 1], ["Senkrecht zu den Platten wirkt die konstante Kraft F = e·E: gleichmäßig beschleunigte Bewegung, y = ½·a·t².", 1], ["Überlagerung beider Bewegungen: y = a/(2·v₀²)·x² – eine Parabel (analog zum waagerechten Wurf).", 1], ["Die Gewichtskraft ist gegenüber der elektrischen Kraft vernachlässigbar.", 1]], "hinweis": ""}, {"id": "T3", "thema": "Teilchen im E-Feld", "kap": "teil", "op": "Beschreiben", "afb": "I–II", "be": 5, "min": 8, "frage": "Beschreiben Sie den Millikan-Versuch (Schwebemethode) und geben Sie an, welche Erkenntnis er liefert.", "eh": [["Aufbau: Waagerechter Plattenkondensator, zwischen die Platten werden Öltröpfchen gesprüht; Beleuchtung und Beobachtung mit einem Messmikroskop.", 1], ["Die Tröpfchen sind (durch Reibung beim Zerstäuben) geladen; die Spannung wird so eingestellt, dass ein Tröpfchen schwebt: q·E = m·g.", 1], ["Daraus q = m·g·d/U; die Masse wird über den Radius bestimmt (z. B. aus der Sinkgeschwindigkeit ohne Feld, Stokes’sche Reibung).", 1], ["Viele Messungen: Alle Ladungen sind ganzzahlige Vielfache einer kleinsten Ladung.", 1], ["Erkenntnis: Ladung ist gequantelt; Elementarladung e ≈ 1,6·10⁻¹⁹ C.", 1]], "hinweis": ""}, {"id": "A1", "thema": "Anwendungen", "kap": "anw", "op": "Erläutern", "afb": "II", "be": 4, "min": 7, "frage": "Erläutern Sie, wie ein Laserdrucker oder Kopierer mithilfe elektrischer Ladungen ein Bild auf das Papier bringt.", "eh": [["Eine Bildtrommel mit Fotoleiter-Beschichtung wird im Dunkeln gleichmäßig elektrisch aufgeladen.", 1], ["Belichtung (Laser bzw. Licht vom Original): Der Fotoleiter wird an den belichteten Stellen leitend, die Ladung fließt dort ab → es entsteht ein Ladungsbild.", 1], ["Geladener Toner haftet nur an den geladenen Stellen der Trommel (elektrische Anziehung).", 1], ["Das Papier wird stärker entgegengesetzt geladen und zieht den Toner an; anschließend wird der Toner durch Hitze und Druck fixiert.", 1]], "hinweis": "Welche Stellen (belichtet oder unbelichtet) Toner annehmen, hängt vom Gerät ab – beide Varianten zählen, wenn sie in sich schlüssig sind."}, {"id": "A2", "thema": "Anwendungen", "kap": "anw", "op": "Stellung nehmen", "afb": "III", "be": 4, "min": 7, "frage": "Bei Gewitter wird empfohlen, im Auto zu bleiben. Nehmen Sie aus physikalischer Sicht Stellung zu dieser Empfehlung.", "eh": [["Die Metallkarosserie wirkt als Faraday-Käfig.", 1], ["Begründung: Ladungen verteilen sich auf der Außenfläche des Leiters, der Innenraum bleibt feldfrei; der Blitzstrom fließt über die Karosserie außen herum zur Erde.", 1], ["Einschränkungen, z. B.: gilt nicht für Cabrios oder Kunststoff-/Carbon-Karosserien; Metallteile im Innenraum nicht berühren; die Gummireifen sind NICHT der Grund für den Schutz.", 1], ["Klar formulierte, begründete eigene Position.", 1]], "hinweis": "Wird der Schutz mit der Isolation durch die Reifen begründet, keine BE für Punkt 2."}, {"id": "FH1", "thema": "Franck-Hertz", "kap": "q12", "op": "Beschreiben", "afb": "I–II", "be": 5, "min": 8, "frage": "Beschreiben Sie Aufbau und Durchführung des Franck-Hertz-Versuchs mit Quecksilber sowie die gemessene Kennlinie.", "eh": [["Röhre mit Quecksilberdampf (beheizt), Glühkathode, Gitter und Auffänger (Anode).", 1], ["Beschleunigungsspannung U_B zwischen Kathode und Gitter; kleine Gegenspannung zwischen Gitter und Auffänger.", 1], ["Gemessen wird der Auffängerstrom I in Abhängigkeit von U_B.", 1], ["Funktion der Gegenspannung: Nur Elektronen mit ausreichender Restenergie erreichen den Auffänger.", 1], ["Kennlinie: Der Strom steigt insgesamt an, fällt aber periodisch stark ab; die Maxima bzw. Minima haben einen Abstand von etwa 4,9 V.", 1]], "hinweis": "„Beschreiben“ verlangt keine Erklärung der Minima; eine richtige Erklärung schadet aber nicht."}, {"id": "FH2", "thema": "Franck-Hertz", "kap": "q12", "op": "Erklären", "afb": "II", "be": 4, "min": 7, "frage": "Erklären Sie das Zustandekommen der Stromminima in der Franck-Hertz-Kennlinie (Quecksilber).", "eh": [["Die Elektronen gewinnen im Feld die Energie e·U_B; bei kleiner Energie stoßen sie elastisch mit Hg-Atomen (kaum Energieverlust).", 1], ["Erreicht ihre Energie 4,9 eV, stoßen sie unelastisch: Ein Hg-Atom wird angeregt, das Elektron gibt genau diese Energie ab.", 1], ["Danach kann es die Gegenspannung nicht mehr überwinden → der Auffängerstrom sinkt (Minimum).", 1], ["Bei Vielfachen von 4,9 V sind mehrere Anregungen nacheinander möglich → weitere Minima; Beleg für diskrete Energieniveaus.", 1]], "hinweis": ""}, {"id": "FH3", "thema": "Franck-Hertz", "kap": "q12", "op": "Einordnen", "afb": "II", "be": 3, "min": 6, "frage": "Ordnen Sie den Franck-Hertz-Versuch in die Entwicklung der Vorstellungen vom Atombau ein.", "eh": [["Bohr postulierte 1913 diskrete Energieniveaus (stationäre Zustände) im Atom.", 1], ["Franck und Hertz zeigten 1914 durch Stoßanregung unabhängig von optischen Spektren, dass Atome nur bestimmte Energiebeträge aufnehmen.", 1], ["Bestätigung: Die angeregten Hg-Atome senden UV-Licht der Wellenlänge 254 nm aus, passend zu E = 4,9 eV (E = h·f) – Stütze für das Bohr’sche Modell bzw. die Quantenphysik.", 1]], "hinweis": "Ungefähre Jahreszahlen genügen."}, {"id": "X1", "thema": "Röntgenstrahlung", "kap": "q12", "op": "Vergleichen", "afb": "II", "be": 4, "min": 7, "frage": "Vergleichen Sie die Entstehung und die Eigenschaften der Röntgen-Bremsstrahlung und der charakteristischen Röntgenstrahlung.", "eh": [["Gemeinsamkeit: Beide entstehen in der Röntgenröhre, wenn schnelle Elektronen auf die Anode treffen; beide sind Röntgenphotonen.", 1], ["Bremsstrahlung: Abbremsung der Elektronen im Feld der Atomkerne → kontinuierliches Spektrum.", 1], ["Charakteristische Strahlung: Ein Elektron aus einer inneren Schale wird herausgeschlagen; ein Elektron aus einer äußeren Schale füllt die Lücke und sendet ein Photon fester Energie aus → Linienspektrum (Kα, Kβ …).", 1], ["Unterschied in der Abhängigkeit: Die Grenzwellenlänge der Bremsstrahlung λ_min = h·c/(e·U) hängt von der Spannung ab, nicht vom Anodenmaterial; die Lage der Linien hängt vom Anodenmaterial ab, nicht von der Spannung.", 1]], "hinweis": ""}]};
+/* =====================================================================
+   ✍️ Operator-Training: Freitext-Aufgaben (AFB I–III), Bewertung durch Gemini
+   OPBANK = Inhalt von operatoren.json (wird beim Bauen eingefügt).
+   Ablauf: Antwort → Server ({action:'op'}) → Online-Auswertung/Gemini → BE + Rückmeldung ({action:'opListe'}).
+   ===================================================================== */
+const OP_MAX_V = 2;
+const OP = { aus: false, items: {}, timer: null, bis: 0, cur: null, filter: { thema: '', afb: '' }, laden: false };
+const opSt = id => { state.op = state.op || {}; return state.op[id] || (state.op[id] = { d: '', a: [], eh: false, sec: 0 }); };
+const opAuf = id => OPBANK.aufgaben.find(a => a.id === id);
+const opEsc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const opRes = id => (OP.items[id] || []).slice().sort((a, b) => a.v - b.v);
+const opWartet = id => opRes(id).some(x => x.status === 'warte');
+const opFertig = id => opRes(id).filter(x => x.status === 'fertig');
+const opBest = id => opFertig(id).reduce((b, x) => Math.max(b, x.be || 0), -1);
+const opAbgeschlossen = id => { const s = opSt(id), r = opRes(id); return s.eh || (r.length >= OP_MAX_V && !opWartet(id)); };
+const OP_ERR = { opwarte: 'Deine letzte Antwort wird noch bewertet. Warte bitte, bis das Ergebnis da ist.', opmax: 'Du hast schon alle Versuche für diese Aufgabe genutzt.',
+  optext: 'Deine Antwort ist zu kurz. Schreibe in ganzen Sätzen.', aktion: 'Der Server kennt Operator-Aufgaben noch nicht. Sag bitte deiner Lehrkraft Bescheid.',
+  klasse: 'Diese Seite ist für deine Klasse nicht freigeschaltet.' };
+
+/* ---------- Server ---------- */
+function opBereit() { return typeof Cloud !== 'undefined' && Cloud.aktion && Cloud.active() && Cloud.configured(); }
+function opUebernehmen(items) {
+  OP.items = {};
+  (items || []).forEach(x => { (OP.items[x.id] = OP.items[x.id] || []).push(x); });
+  const zus = {};
+  Object.keys(OP.items).forEach(id => { const f = opFertig(id); zus[id] = [opBest(id), (opAuf(id) || {}).be || 0, OP.items[id].length, opWartet(id) ? 1 : 0, f.length]; });
+  if (JSON.stringify(state.opz || {}) !== JSON.stringify(zus)) { state.opz = zus; save(); }   // Kurzfassung für die Übersicht der Lehrkraft
+}
+async function opLaden() {
+  if (OP.aus || !opBereit() || OP.laden) return;
+  OP.laden = true;
+  try {
+    const r = await Cloud.aktion('opListe');
+    if (r && r.ok) { opUebernehmen(r.items); opNeuMalen(); }
+    else if (r && r.err === 'aktion') { OP.aus = true; opNeuMalen(); }
+  } catch (e) { /* offline → später */ } finally { OP.laden = false; }
+  const offen = Object.keys(OP.items).some(opWartet);
+  if (offen && !OP.timer) { OP.bis = Date.now() + 40 * 60000; OP.timer = setInterval(opLaden, 30000); }
+  if ((!offen || Date.now() > OP.bis) && OP.timer) { clearInterval(OP.timer); OP.timer = null; }
+}
+function opNeuMalen() { if (PAGE !== 'op') return; const ta = $('#opTxt'); if (ta && document.activeElement === ta) return; opZeitMerken(); go('op'); }
+setTimeout(function opInit() { if (!opBereit()) { setTimeout(opInit, 5000); return; } opLaden(); }, 2500);
+
+/* ---------- Seite ---------- */
+const AFB_FARBE = { 'I': '#dcfce7', 'I–II': '#e0f2fe', 'II': '#dbeafe', 'II–III': '#ede9fe', 'III': '#fae8ff' };
+function opBadge(a) {
+  return `<span class="opb">${a.op}</span><span class="tag" style="background:${AFB_FARBE[a.afb] || '#eef2ff'}">AFB ${a.afb}</span><span class="tag">${a.be} BE</span>`;
+}
+function opStatusTxt(id) {
+  const r = opRes(id), a = opAuf(id);
+  if (!r.length) return opSt(id).d ? '✏️ Entwurf' : '';
+  if (opWartet(id)) return '⏳ wird bewertet';
+  const b = opBest(id);
+  if (b < 0) return '👩‍🏫 Lehrkraft schaut';
+  return `<b>${b} / ${a.be} BE</b>${opAbgeschlossen(id) ? ' ✔' : ''}`;
+}
+function renderOp(m) {
+  if (OP.cur && opAuf(OP.cur)) return renderOpAufgabe(m, OP.cur);
+  const A = OPBANK.aufgaben, themen = [...new Set(A.map(a => a.thema))];
+  const fertig = A.filter(a => opFertig(a.id).length).length, beSum = A.reduce((s, a) => s + Math.max(0, opBest(a.id)), 0), beMax = A.filter(a => opFertig(a.id).length).reduce((s, a) => s + a.be, 0);
+  m.appendChild(h('div', { class: 'card' }, `<h2>✍️ Operatoren-Training</h2>
+    <p>Im Abitur entscheidet der <b>Operator</b>, was eine vollständige Antwort ist: Wer nur <i>nennt</i>, wo <i>erklärt</i> werden soll, verliert BE. Hier übst du freie Antworten zu allen Anforderungsbereichen (AFB I – III).</p>
+    <ul><li>Schreibe deine Antwort in <b>ganzen Sätzen</b> und in <b>Fachsprache</b> – so, wie du es in der Klausur tun würdest. Formeln darfst du einfach tippen (z. B. <code>E = U/d</code>).</li>
+    <li>Nach dem Abgeben bewertet eine <b>KI (Gemini)</b> deine Antwort nach dem Erwartungshorizont. Nach <b>ein paar Minuten</b> siehst du hier deine <b>BE</b> und eine Rückmeldung. Du kannst inzwischen weiterarbeiten.</li>
+    <li>Du hast <b>${OP_MAX_V} Versuche</b> pro Aufgabe: Überarbeite deine Antwort nach der Rückmeldung. Danach (oder wenn du möchtest) siehst du den <b>Erwartungshorizont</b>.</li>
+    <li>Die KI kann sich irren. Deine Lehrkraft sieht alle Antworten und kann die BE ändern – dann gilt ihre Bewertung.</li></ul>
+    ${fertig ? `<p class="muted">Bewertet: ${fertig} von ${A.length} Aufgaben · ${beSum} von ${beMax} BE in diesen Aufgaben</p>` : ''}
+    ${OP.aus ? '<div class="lockbox">⚠️ Der Server kennt Operator-Aufgaben noch nicht – Abgeben ist im Moment nicht möglich.</div>' : !opBereit() ? '<div class="lockbox">🔐 Melde dich an, um Antworten zur Bewertung abzugeben.</div>' : ''}`));
+  const ops = OPBANK.operatoren;
+  m.appendChild(h('div', { class: 'card' }, `<details><summary><b>📖 Die Operatoren im Überblick</b> <span class="muted small">(antippen)</span></summary>
+    <table class="tab1 optab"><tr><th>Operator</th><th>AFB</th><th>Was wird verlangt?</th></tr>${Object.keys(ops).map(k => `<tr><td><b>${k}</b></td><td>${ops[k].afb}</td><td>${ops[k].def}</td></tr>`).join('')}</table>
+    <p class="muted small">AFB I = Wiedergeben · AFB II = Anwenden/Übertragen · AFB III = Beurteilen/Problemlösen. Je höher der AFB, desto mehr musst du <b>begründen</b>.</p></details>`));
+  const f = h('div', { class: 'card' });
+  f.innerHTML = `<div class="opfilter"><label>Thema <select id="opThema"><option value="">alle</option>${themen.map(t => `<option${OP.filter.thema === t ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label>Anforderungsbereich <select id="opAfb"><option value="">alle</option>${['I', 'II', 'III'].map(t => `<option value="${t}"${OP.filter.afb === t ? ' selected' : ''}>AFB ${t}</option>`).join('')}</select></label></div>
+    <div class="oplist">${A.filter(a => (!OP.filter.thema || a.thema === OP.filter.thema) && (!OP.filter.afb || a.afb.split('–').includes(OP.filter.afb)))
+      .map(a => `<button class="opitem${opAbgeschlossen(a.id) ? ' done' : ''}" data-id="${a.id}"><span class="opid">${a.id}</span><span class="opq">${opBadge(a)}<br><span class="optxt">${a.frage.replace(/<[^>]+>/g, '').slice(0, 120)}${a.frage.length > 120 ? ' …' : ''}</span></span><span class="opst">${opStatusTxt(a.id)}</span></button>`).join('')}</div>`;
+  m.appendChild(f);
+  $('#opThema').onchange = e => { OP.filter.thema = e.target.value; go('op'); };
+  $('#opAfb').onchange = e => { OP.filter.afb = e.target.value; go('op'); };
+  $$('.opitem', f).forEach(b => b.onclick = () => { OP.cur = b.dataset.id; go('op'); });
+  opLaden();
+}
+
+function renderOpAufgabe(m, id) {
+  const a = opAuf(id), s = opSt(id), r = opRes(id), ops = OPBANK.operatoren[a.op] || {};
+  const zur = h('button', { class: 'btn sec sm' }, '◀ Alle Aufgaben'); zur.onclick = () => { opZeitMerken(); OP.cur = null; go('op'); };
+  m.appendChild(h('div', { class: 'row' })).appendChild(zur);
+  const c = h('div', { class: 'card opcard' });
+  c.innerHTML = `<div class="trhead"><h3>Aufgabe ${a.id} · ${a.thema}</h3><div>${opBadge(a)}</div></div>
+    <div class="opdef">🔎 <b>${a.op}</b> (AFB ${ops.afb || a.afb}): ${ops.def || ''}</div>
+    <div class="q">${a.frage}</div><div id="opVerlauf"></div><div id="opSchreiben"></div>`;
+  m.appendChild(c);
+  opVerlauf();
+}
+
+/** Versuche, Rückmeldungen, Erwartungshorizont und (wenn erlaubt) das Schreibfeld */
+function opVerlauf() {
+  const id = OP.cur, a = opAuf(id), s = opSt(id), r = opRes(id), box = $('#opVerlauf'), sch = $('#opSchreiben');
+  if (!box) return;
+  box.innerHTML = r.map(x => {
+    const eigen = (s.a.find(y => y.v === x.v) || {}).txt;
+    let erg;
+    if (x.status === 'warte') erg = '<div class="opwait">⏳ <b>Wird bewertet …</b> Das dauert meist 2 – 6 Minuten. Du kannst inzwischen an anderen Aufgaben arbeiten – das Ergebnis erscheint hier von selbst.</div>';
+    else if (x.status === 'lehrkraft') erg = '<div class="opwait">👩‍🏫 Deine Lehrkraft schaut sich diese Antwort selbst an.</div>';
+    else erg = `<div class="opres"><div class="opbe">${x.be} / ${x.max || a.be} BE${x.lk ? ' <span class="tag">von deiner Lehrkraft geprüft</span>' : ''}</div><div>${opEsc(x.text).replace(/\n/g, '<br>')}</div></div>`;
+    return `<div class="opv"><div class="muted small">Versuch ${x.v}</div>${eigen ? `<div class="opeigen">${opEsc(eigen).replace(/\n/g, '<br>')}</div>` : ''}${erg}</div>`;
+  }).join('');
+  sch.innerHTML = '';
+  TIMER.stop();
+  const wartet = opWartet(id), fertig = opAbgeschlossen(id);
+  if (fertig) { opEH(sch); return; }
+  if (wartet) return;
+  const letzte = r.length ? r[r.length - 1] : null;
+  if (letzte && letzte.status === 'fertig' && letzte.be >= a.be) { s.eh = true; save(); opEH(sch); return; }   // volle BE → fertig
+  if (letzte && !s.schreiben) {
+    sch.innerHTML = `<div class="row"><button class="btn" id="opNeu">✏️ Antwort überarbeiten (Versuch ${r.length + 1} von ${OP_MAX_V})</button> <button class="btn sec" id="opEhZeigen">📖 Erwartungshorizont anzeigen</button></div>
+      <p class="muted small">Wenn du den Erwartungshorizont ansiehst, ist die Aufgabe abgeschlossen.</p>`;
+    $('#opNeu').onclick = () => { s.schreiben = true; if (!s.d) s.d = (s.a.find(y => y.v === letzte.v) || {}).txt || ''; persistLocal(); opVerlauf(); };
+    $('#opEhZeigen').onclick = () => { s.eh = true; save(); opVerlauf(); };
+    return;
+  }
+  const minW = Math.max(8, a.be * 6);
+  sch.innerHTML = `<div class="optimer" id="opUhr"></div>
+    <textarea id="opTxt" rows="9" placeholder="Deine Antwort (ganze Sätze, Fachsprache) …" spellcheck="true" lang="de"></textarea>
+    <div class="row"><span class="muted small" id="opZahl"></span><span style="flex:1"></span><button class="btn" id="opAb">📤 Zur Bewertung abgeben</button></div>
+    <div class="fb" id="opMsg"></div>`;
+  const ta = $('#opTxt'), zahl = $('#opZahl'), ab = $('#opAb');
+  ta.value = s.d || '';
+  const wz = () => { const n = (ta.value.match(/\S+/g) || []).length; zahl.textContent = n + ' Wörter' + (n < minW ? ` · für ${a.be} BE meist mindestens ${minW}` : ''); ab.disabled = ta.value.trim().length < 15 || !opBereit() || OP.aus; };
+  let tt = null;
+  ta.oninput = () => { s.d = ta.value; wz(); clearTimeout(tt); tt = setTimeout(persistLocal, 800); };
+  ta.onblur = () => { s.d = ta.value; save(); };
+  wz();
+  if (!opBereit()) { const mm = $('#opMsg'); mm.className = 'fb'; mm.textContent = OP.aus ? OP_ERR.aktion : '🔐 Zum Abgeben musst du angemeldet sein. Dein Entwurf bleibt auf diesem Gerät gespeichert.'; }
+  TIMER.start(Math.max(60, a.min * 60 - (s.sec || 0)), $('#opUhr'));
+  ab.onclick = () => opAbgeben(ta.value);
+}
+function opZeitMerken() { if (OP.cur && TIMER.t0) { const s = opSt(OP.cur); s.sec = (s.sec || 0) + Math.round(TIMER.sec()); persistLocal(); } }
+
+async function opAbgeben(text) {
+  const id = OP.cur, a = opAuf(id), s = opSt(id), msg = $('#opMsg'), ab = $('#opAb');
+  text = String(text || '').trim();
+  if (text.length < 15) { msg.className = 'fb bad'; msg.textContent = OP_ERR.optext; return; }
+  ab.disabled = true; msg.className = 'fb'; msg.textContent = '⏳ Wird gesendet …';
+  let r = null;
+  try { r = await Cloud.aktion('op', { id, text, op: a.op, afb: a.afb, be: a.be }); } catch (e) { r = null; }
+  if (!r || !r.ok) {
+    ab.disabled = false; msg.className = 'fb bad';
+    msg.textContent = r ? (OP_ERR[r.err] || 'Das hat nicht geklappt (' + r.err + '). Versuche es gleich noch einmal.') : 'Keine Verbindung. Deine Antwort bleibt gespeichert – versuche es gleich noch einmal.';
+    if (r && r.err === 'aktion') OP.aus = true;
+    return;
+  }
+  opZeitMerken(); TIMER.stop();
+  s.a.push({ v: r.v, txt: text, t: Date.now(), sec: s.sec || 0 }); s.d = ''; s.schreiben = false; s.sec = 0;
+  opUebernehmen(r.items); save();
+  toast('📤 Abgegeben! Die Bewertung kommt in ein paar Minuten.');
+  if (!OP.timer) { OP.bis = Date.now() + 40 * 60000; OP.timer = setInterval(opLaden, 30000); }
+  opVerlauf();
+}
+
+/** Erwartungshorizont mit den BE aus der letzten Bewertung */
+function opEH(el) {
+  const a = opAuf(OP.cur), f = opFertig(OP.cur), last = f[f.length - 1], krit = {};
+  ((last && last.krit) || []).forEach(k => { krit[k.nr] = k; });
+  el.innerHTML = `<div class="opeh"><h4>📖 Erwartungshorizont (${a.be} BE)</h4><ol>${a.eh.map((e, i) => {
+    const k = krit[i + 1], z = k ? (k.e >= e[1] ? '✅' : k.e > 0 ? '🟡' : '❌') : '';
+    return `<li>${z} ${e[0]} <span class="muted">(${k ? k.e + ' / ' : ''}${e[1]} BE)</span>${k && k.k ? `<div class="muted small">↳ ${opEsc(k.k)}</div>` : ''}</li>`;
+  }).join('')}</ol>${a.hinweis ? `<p class="muted small">Hinweis zur Bewertung: ${a.hinweis}</p>` : ''}
+  <p class="muted small">Vergleiche deine Antwort Punkt für Punkt. Was dir gefehlt hat, schreibst du am besten ins Heft.</p></div>`;
+}
+
+/* Zusammenfassung für die Übersicht der Lehrkraft */
+function opSummary() {
+  const z = state.opz || {}, ids = Object.keys(z).filter(id => z[id][4] > 0);
+  const be = ids.reduce((s, id) => s + Math.max(0, z[id][0]), 0), max = ids.reduce((s, id) => s + z[id][1], 0);
+  return ids.length ? `${ids.length} Aufgabe(n) · ${be}/${max} BE` : (Object.keys(z).length ? 'abgegeben, Bewertung läuft' : '–');
+}
+
 /* =====================================================================
    ⚡ Physik 11: Elektrische und magnetische Felder – Übungsseite (Q-Phase, Abitur)
    ===================================================================== */
@@ -1333,11 +1533,13 @@ function renderNav() {
 }
 function go(id) {
   if (state.run && id !== 'run') { toast('Du bist mitten im Test. Gib ihn zuerst ab.'); id = 'run'; }
+  if (PAGE === 'op' && typeof opZeitMerken === 'function') opZeitMerken();
   TIMER.stop(); PAGE = id; renderNav(); const m = $('#main'); m.innerHTML = ''; window.scrollTo(0, 0);
   if (id === 'run') return renderRun(m);
   const k = KAP.find(x => x.id === id);
   if (k && k.bald) return renderBald(m, id);
-  ({ start: renderStart, anw: renderAnw, formel: renderFormel, tests: renderTests, hist: renderHist })[id] ? ({ start: renderStart, anw: renderAnw, formel: renderFormel, tests: renderTests, hist: renderHist })[id](m) : renderKap(m, id);
+  const R = { start: renderStart, anw: renderAnw, formel: renderFormel, tests: renderTests, hist: renderHist, op: renderOp };
+  R[id] ? R[id](m) : renderKap(m, id);
 }
 function nextKapBtn(id) { const i = KAP.findIndex(k => k.id === id), n = KAP.slice(i + 1).find(k => !k.bald); if (!n) return ''; const b = h('button', { class: 'btn sec' }, `Weiter: ${n.tab} ▶`); b.onclick = () => go(n.id); return b; }
 
@@ -1347,7 +1549,7 @@ function renderStart(m) {
   m.appendChild(h('div', { class: 'card' }, `<h2>⚡ Elektrische und magnetische Felder</h2>
     <p>Diese Seite begleitet das Halbjahr <b>11.1</b> und bereitet auf das <b>Abitur</b> vor (Regionalcurriculum Physik, Inhaltsbereich I1). Jedes Kapitel hat <b>Theorie</b>, <b>Simulationen</b> und <b>Übungsaufgaben</b> mit Hinweisen. Dazu kommen ein eigenes <b>Formeltraining</b> und ein Kapitel <b>Anwendungen</b> – beides kommt im Abitur sehr oft vor.</p>
     <div class="prog"><div style="width:${tot / max * 100}%"></div></div><p class="muted">Fortschritt in den Kapiteln: ${tot} von ${max} Aufgaben</p>
-    <div class="steps">${KAP.filter(k => !['start', 'hist'].includes(k.id)).map(k => `<button class="step${kapDone(k.id) ? ' done' : ''}${k.bald ? ' lock' : ''}" data-k="${k.id}"><b>${k.tab}</b><small>${k.bald ? 'kommt bald' : setOf[k.id] ? `✅ ${Math.min(UE(setOf[k.id]).n, SETS[setOf[k.id]].need)} / ${SETS[setOf[k.id]].need}` : k.id === 'formel' ? 'Umstellen · Faktoren · Kondensator-Fälle' : k.id === 'tests' ? Object.keys(state.tests).length + ' Test(s) gemacht' : ''}</small></button>`).join('')}</div>`));
+    <div class="steps">${KAP.filter(k => !['start', 'hist'].includes(k.id)).map(k => `<button class="step${kapDone(k.id) ? ' done' : ''}${k.bald ? ' lock' : ''}" data-k="${k.id}"><b>${k.tab}</b><small>${k.bald ? 'kommt bald' : setOf[k.id] ? `✅ ${Math.min(UE(setOf[k.id]).n, SETS[setOf[k.id]].need)} / ${SETS[setOf[k.id]].need}` : k.id === 'formel' ? 'Umstellen · Faktoren · Kondensator-Fälle' : k.id === 'tests' ? Object.keys(state.tests).length + ' Test(s) gemacht' : k.id === 'op' ? 'Freitext · KI-Bewertung · ' + OPBANK.aufgaben.length + ' Aufgaben' : ''}</small></button>`).join('')}</div>`));
   $$('.step', m).forEach(b => b.onclick = () => go(b.dataset.k));
   m.appendChild(h('div', { class: 'card' }, `<h3>🎓 So arbeitest du für das Abitur</h3>
     <ul><li><b>Formeln umstellen</b> (Äquivalenzumformungen) muss sitzen – ohne Taschenrechner, schnell und sicher.</li>
@@ -1489,6 +1691,7 @@ function cloudSummary() {
       last: ['Letzter Test', last ? `${TESTS.find(t => t.id === last.tid).name} · ${last.score}/${last.n} · ⏱${mmss(last.sec)}${last.away ? ' · 👀' + last.away : ''}${last.pass ? ' · bestanden' : ''}` : '–'],
       tests: ['Alle Testversuche', TESTS.map(t => (state.tests[t.id] || []).length ? t.id + ': ' + state.tests[t.id].map(a => a.score + '/' + a.n + (a.pass ? '✓' : '')).join(', ') : '').filter(Boolean).join(' · ') || '–'],
       running: ['Test läuft', state.run ? `${TESTS.find(t => t.id === state.run.tid).name} · Aufgabe ${state.run.i + 1}/${state.run.items.length}` : '–'],
+      op: ['✍️ Operatoren', opSummary()],
       away: ['🚪 Seite verlassen', state.away.n ? state.away.n + '× · ' + mmss(state.away.sec) : '–']
     } };
 }
@@ -1500,7 +1703,7 @@ function paintHead() {
 let reloadSoon = false;
 $('#hOut').onclick = async () => { if (state.run) { toast('Gib zuerst den Test ab.'); return; } const ok = await Cloud.logout(window._outArm); if (!ok) { window._outArm = true; toast('⚠️ Noch nicht alles gespeichert. Tippe noch einmal auf „Abmelden“, dann geht Ungespeichertes verloren.', 7000); setTimeout(() => window._outArm = false, 8000); } };
 Cloud.init({ app: APP_ID, titel: TITEL, getState: () => JSON.parse(JSON.stringify(state, (k, v) => k === 'updated' ? undefined : v)),
-  hasProgress: () => !!(state.name || Object.keys(state.ue).some(k => state.ue[k].n || state.ue[k].w) || Object.keys(state.tests).length || state.run),
+  hasProgress: () => !!(state.name || Object.keys(state.ue).some(k => state.ue[k].n || state.ue[k].w) || Object.keys(state.tests).length || state.run || Object.keys(state.op || {}).length),
   setState: st => { const before = JSON.stringify(state, (k, v) => k === 'updated' ? undefined : v); state = st ? Object.assign(fresh(), st) : fresh(); if (JSON.stringify(state, (k, v) => k === 'updated' ? undefined : v) === before) return; persistLocal(); if (!reloadSoon) { reloadSoon = true; setTimeout(() => location.reload(), 50); } },
   getSummary: cloudSummary,
   onLogin: info => { if (info.voll) state.name = info.voll; if (info.klasse) state.klasse = info.klasse; persistLocal(); paintHead(); setTimeout(() => Cloud.changed(), 0); } });
