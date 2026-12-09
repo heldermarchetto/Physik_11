@@ -1,6 +1,6 @@
 {
- "version": 1,
- "titel": "Operatoren-Training Physik (Oberstufe)",
+ "version": 2,
+ "titel": "Textaufgaben Physik (Abitur)",
  "operatoren": {
   "Nennen": {
    "afb": "I",
@@ -57,6 +57,22 @@
   "Stellung nehmen": {
    "afb": "III",
    "def": "Wie „beurteilen“, zusätzlich mit einer begründeten eigenen Position bzw. Wertung."
+  },
+  "Herleiten": {
+   "afb": "II",
+   "def": "Aus Grundgleichungen oder Gesetzen durch nachvollziehbare Schritte eine Gleichung bzw. Aussage gewinnen."
+  },
+  "Deuten": {
+   "afb": "II–III",
+   "def": "Messwerte, Diagramme oder Beobachtungen physikalisch auswerten und mit Bezug auf konkrete Merkmale des Materials in einen Erklärungszusammenhang stellen."
+  },
+  "Berechnen": {
+   "afb": "I–II",
+   "def": "Ergebnisse von einem Ansatz ausgehend durch Rechenoperationen gewinnen; der Rechenweg muss nachvollziehbar sein."
+  },
+  "Diskutieren": {
+   "afb": "III",
+   "def": "Argumente und Gegenargumente zu einer Aussage oder Fragestellung gegenüberstellen und abwägen; zu einem begründeten Ergebnis kommen."
   }
  },
  "aufgaben": [
@@ -65,6 +81,9 @@
    "thema": "Ladung & Feld",
    "kap": "feld",
    "op": "Nennen",
+   "ops": [
+    "Nennen"
+   ],
    "afb": "I",
    "be": 3,
    "min": 6,
@@ -90,6 +109,9 @@
    "thema": "Ladung & Feld",
    "kap": "feld",
    "op": "Beschreiben",
+   "ops": [
+    "Beschreiben"
+   ],
    "afb": "I–II",
    "be": 4,
    "min": 7,
@@ -119,6 +141,9 @@
    "thema": "Ladung & Feld",
    "kap": "feld",
    "op": "Erklären",
+   "ops": [
+    "Erklären"
+   ],
    "afb": "II",
    "be": 3,
    "min": 6,
@@ -144,6 +169,9 @@
    "thema": "Ladung & Feld",
    "kap": "feld",
    "op": "Vergleichen",
+   "ops": [
+    "Vergleichen"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
@@ -173,6 +201,9 @@
    "thema": "Coulomb & Radialfeld",
    "kap": "coulomb",
    "op": "Angeben",
+   "ops": [
+    "Angeben"
+   ],
    "afb": "I",
    "be": 2,
    "min": 4,
@@ -194,6 +225,9 @@
    "thema": "Coulomb & Radialfeld",
    "kap": "coulomb",
    "op": "Überprüfen",
+   "ops": [
+    "Überprüfen"
+   ],
    "afb": "III",
    "be": 4,
    "min": 7,
@@ -223,6 +257,9 @@
    "thema": "Spannung & Potenzial",
    "kap": "pot",
    "op": "Erläutern",
+   "ops": [
+    "Erläutern"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
@@ -252,6 +289,9 @@
    "thema": "Spannung & Potenzial",
    "kap": "pot",
    "op": "Erklären",
+   "ops": [
+    "Erklären"
+   ],
    "afb": "II",
    "be": 3,
    "min": 6,
@@ -277,6 +317,9 @@
    "thema": "Kondensator",
    "kap": "kond",
    "op": "Beschreiben",
+   "ops": [
+    "Beschreiben"
+   ],
    "afb": "I–II",
    "be": 5,
    "min": 8,
@@ -310,6 +353,9 @@
    "thema": "Kondensator",
    "kap": "kond",
    "op": "Erklären",
+   "ops": [
+    "Erklären"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
@@ -339,6 +385,9 @@
    "thema": "Kondensator",
    "kap": "kond",
    "op": "Beurteilen",
+   "ops": [
+    "Beurteilen"
+   ],
    "afb": "III",
    "be": 4,
    "min": 7,
@@ -368,6 +417,9 @@
    "thema": "Auf- und Entladen",
    "kap": "rc",
    "op": "Beschreiben",
+   "ops": [
+    "Beschreiben"
+   ],
    "afb": "I–II",
    "be": 4,
    "min": 7,
@@ -397,6 +449,9 @@
    "thema": "Auf- und Entladen",
    "kap": "rc",
    "op": "Erläutern",
+   "ops": [
+    "Erläutern"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
@@ -426,6 +481,9 @@
    "thema": "Teilchen im E-Feld",
    "kap": "teil",
    "op": "Beschreiben",
+   "ops": [
+    "Beschreiben"
+   ],
    "afb": "I–II",
    "be": 5,
    "min": 8,
@@ -459,6 +517,9 @@
    "thema": "Teilchen im E-Feld",
    "kap": "teil",
    "op": "Erklären",
+   "ops": [
+    "Erklären"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
@@ -488,6 +549,9 @@
    "thema": "Teilchen im E-Feld",
    "kap": "teil",
    "op": "Beschreiben",
+   "ops": [
+    "Beschreiben"
+   ],
    "afb": "I–II",
    "be": 5,
    "min": 8,
@@ -521,6 +585,9 @@
    "thema": "Anwendungen",
    "kap": "anw",
    "op": "Erläutern",
+   "ops": [
+    "Erläutern"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
@@ -550,6 +617,9 @@
    "thema": "Anwendungen",
    "kap": "anw",
    "op": "Stellung nehmen",
+   "ops": [
+    "Stellung nehmen"
+   ],
    "afb": "III",
    "be": 4,
    "min": 7,
@@ -579,6 +649,9 @@
    "thema": "Magnetfeld",
    "kap": "magnet",
    "op": "Vergleichen",
+   "ops": [
+    "Vergleichen"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
@@ -608,6 +681,9 @@
    "thema": "Magnetfeld",
    "kap": "magnet",
    "op": "Beschreiben",
+   "ops": [
+    "Beschreiben"
+   ],
    "afb": "I–II",
    "be": 4,
    "min": 7,
@@ -637,6 +713,9 @@
    "thema": "Teilchen im B-Feld",
    "kap": "lorentz",
    "op": "Erklären",
+   "ops": [
+    "Erklären"
+   ],
    "afb": "II",
    "be": 3,
    "min": 6,
@@ -662,6 +741,9 @@
    "thema": "Teilchen im B-Feld",
    "kap": "lorentz",
    "op": "Beschreiben",
+   "ops": [
+    "Beschreiben"
+   ],
    "afb": "I–II",
    "be": 5,
    "min": 8,
@@ -695,6 +777,9 @@
    "thema": "Teilchen im B-Feld",
    "kap": "lorentz",
    "op": "Erläutern",
+   "ops": [
+    "Erläutern"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
@@ -724,6 +809,9 @@
    "thema": "Induktion",
    "kap": "ind",
    "op": "Erklären",
+   "ops": [
+    "Erklären"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
@@ -753,6 +841,9 @@
    "thema": "Induktion",
    "kap": "ind",
    "op": "Vergleichen",
+   "ops": [
+    "Vergleichen"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
@@ -782,6 +873,9 @@
    "thema": "Induktion",
    "kap": "ind",
    "op": "Beschreiben",
+   "ops": [
+    "Beschreiben"
+   ],
    "afb": "I–II",
    "be": 4,
    "min": 7,
@@ -811,6 +905,9 @@
    "thema": "Induktion",
    "kap": "ind",
    "op": "Erklären",
+   "ops": [
+    "Erklären"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
@@ -840,6 +937,9 @@
    "thema": "Induktion",
    "kap": "ind",
    "op": "Erläutern",
+   "ops": [
+    "Erläutern"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
@@ -869,6 +969,9 @@
    "thema": "Induktion",
    "kap": "ind",
    "op": "Überprüfen",
+   "ops": [
+    "Überprüfen"
+   ],
    "afb": "III",
    "be": 3,
    "min": 6,
@@ -890,10 +993,126 @@
    "hinweis": ""
   },
   {
+   "id": "I7",
+   "thema": "Induktion",
+   "kap": "ind",
+   "op": "Beschreiben",
+   "ops": [
+    "Beschreiben"
+   ],
+   "afb": "I–II",
+   "be": 5,
+   "min": 8,
+   "frage": "Beschreiben Sie zwei prinzipielle Möglichkeiten zur Erzeugung einer Induktionsspannung, die sich aus dem Induktionsgesetz ergeben.",
+   "eh": [
+    [
+     "Bezug zum Induktionsgesetz: U_ind = −N·ΔΦ/Δt (bzw. −N·Φ̇); eine Spannung entsteht nur, wenn sich der magnetische Fluss Φ = B·A ändert.",
+     1
+    ],
+    [
+     "Möglichkeit 1: Änderung der magnetischen Flussdichte B bei konstanter (wirksamer) Fläche, U_ind = −N·A·ΔB/Δt.",
+     1
+    ],
+    [
+     "Konkretes Beispiel zu Möglichkeit 1, z. B. Strom in einer Feldspule ein-/ausschalten oder ändern, Magnet der Spule nähern/entfernen.",
+     1
+    ],
+    [
+     "Möglichkeit 2: Änderung der vom Feld durchsetzten (wirksamen) Fläche A bei konstantem B, U_ind = −N·B·ΔA/Δt.",
+     1
+    ],
+    [
+     "Konkretes Beispiel zu Möglichkeit 2, z. B. Leiterschleife taucht in ein Feld ein, Leiterstab auf Schienen, Drehen einer Schleife im Feld (Generator).",
+     1
+    ]
+   ],
+   "hinweis": "Das Drehen einer Leiterschleife zählt als Änderung der wirksamen Fläche (A·cos α). Werden nur Beispiele ohne Bezug auf B bzw. A genannt, höchstens 2 BE."
+  },
+  {
+   "id": "I8",
+   "thema": "Induktion",
+   "kap": "ind",
+   "op": "Erklären",
+   "ops": [
+    "Erklären"
+   ],
+   "afb": "II",
+   "be": 5,
+   "min": 8,
+   "frage": "Erklären Sie die Wirkungsweise eines Transformators.",
+   "eh": [
+    [
+     "Aufbau: Primär- und Sekundärspule sitzen auf einem gemeinsamen, geschlossenen Eisenkern.",
+     1
+    ],
+    [
+     "An der Primärspule liegt eine Wechselspannung; der Wechselstrom erzeugt ein sich ständig änderndes Magnetfeld.",
+     1
+    ],
+    [
+     "Der Eisenkern führt den magnetischen Fluss (nahezu vollständig) durch die Sekundärspule; auch dort ändert sich der Fluss ständig.",
+     1
+    ],
+    [
+     "Nach dem Induktionsgesetz wird deshalb in der Sekundärspule eine Wechselspannung (gleicher Frequenz) induziert.",
+     1
+    ],
+    [
+     "Da jede Windung dieselbe Flussänderung erfährt, gilt für den idealen Transformator U₂/U₁ = N₂/N₁ (Spannungsübersetzung).",
+     1
+    ]
+   ],
+   "hinweis": "Kausale Verknüpfung (Wechselstrom → Flussänderung → Induktion) ist für die Punkte 2–4 nötig. Der Hinweis, dass Gleichspannung nicht funktioniert, ist eine gleichwertige Begründung für Punkt 2."
+  },
+  {
+   "id": "I9",
+   "thema": "Induktion",
+   "kap": "ind",
+   "op": "Erläutern",
+   "ops": [
+    "Erläutern"
+   ],
+   "afb": "II",
+   "be": 5,
+   "min": 8,
+   "frage": "Eine Spule befindet sich in einem Magnetfeld. Material 3 zeigt den zeitlichen Verlauf des magnetischen Flusses durch die Spule. Erläutern Sie, welche Informationen sich über die induzierten Spannungen in den Abschnitten A bis C aus dem Diagramm ableiten lassen.",
+   "eh": [
+    [
+     "Grundlage: Nach dem Induktionsgesetz ist U_ind = −N·ΔΦ/Δt, die induzierte Spannung entspricht (bis auf den Faktor −N) der Steigung des Φ-t-Graphen.",
+     1
+    ],
+    [
+     "Abschnitt A: Φ nimmt linear (gleichmäßig) zu → konstante Induktionsspannung (ungleich null).",
+     1
+    ],
+    [
+     "Abschnitt B: Φ ist konstant → keine Induktionsspannung, U_ind = 0.",
+     1
+    ],
+    [
+     "Abschnitt C: Φ nimmt linear ab → konstante Induktionsspannung mit umgekehrtem Vorzeichen (umgekehrte Polung) gegenüber A.",
+     1
+    ],
+    [
+     "Vergleich der Beträge: In C ändert sich der Fluss um denselben Betrag in der halben Zeit (doppelte Steigung) → |U_C| = 2·|U_A|.",
+     1
+    ]
+   ],
+   "hinweis": "Für Punkt 5 genügt die qualitative Aussage „in C doppelt so groß wie in A“ mit Begründung über Steigung bzw. Zeitdauer.",
+   "material": {
+    "titel": "Material 3: Φ-t-Diagramm für eine halbe Periode",
+    "html": "<svg viewBox=\"0 0 560 250\" class=\"opsvg\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\"><g stroke=\"#94a3b8\" stroke-dasharray=\"4 4\" stroke-width=\"1\"><line x1=\"60\" y1=\"40\" x2=\"520\" y2=\"40\"/><line x1=\"60\" y1=\"85\" x2=\"520\" y2=\"85\"/><line x1=\"60\" y1=\"130\" x2=\"520\" y2=\"130\"/><line x1=\"60\" y1=\"175\" x2=\"520\" y2=\"175\"/><line x1=\"152\" y1=\"20\" x2=\"152\" y2=\"220\"/><line x1=\"336\" y1=\"20\" x2=\"336\" y2=\"220\"/></g><g stroke=\"#334155\" stroke-width=\"1.5\"><line x1=\"244\" y1=\"10\" x2=\"244\" y2=\"240\"/><line x1=\"428\" y1=\"10\" x2=\"428\" y2=\"240\"/><line x1=\"520\" y1=\"10\" x2=\"520\" y2=\"240\"/></g><line x1=\"60\" y1=\"220\" x2=\"545\" y2=\"220\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"60\" y1=\"225\" x2=\"60\" y2=\"12\" stroke=\"#111\" stroke-width=\"2\"/><path d=\"M545 220 l-10 -5 v10z M60 8 l-5 10 h10z\" fill=\"#111\"/><text x=\"70\" y=\"22\" font-style=\"italic\" font-weight=\"700\" font-size=\"17\">Φ</text><text x=\"545\" y=\"242\" font-style=\"italic\" font-weight=\"700\" font-size=\"16\">t</text><polyline points=\"60,220 244,85 428,85 520,220\" fill=\"none\" stroke=\"#111\" stroke-width=\"4\"/><g font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\"><text x=\"152\" y=\"240\">Abschnitt A</text><text x=\"336\" y=\"240\">Abschnitt B</text><text x=\"474\" y=\"240\">Abschnitt C</text></g></svg>",
+    "text": "Φ-t-Diagramm mit gleichmäßigem Gitter. Abschnitt A (Dauer 2 Gittereinheiten): Φ steigt linear von 0 auf den Maximalwert (3 Gittereinheiten). Abschnitt B (Dauer 2 Gittereinheiten): Φ bleibt konstant auf dem Maximalwert. Abschnitt C (Dauer 1 Gittereinheit): Φ fällt linear vom Maximalwert auf 0. Die Steigung in C ist also betragsmäßig doppelt so groß wie in A."
+   }
+  },
+  {
    "id": "FH1",
    "thema": "Franck-Hertz",
    "kap": "q12",
    "op": "Beschreiben",
+   "ops": [
+    "Beschreiben"
+   ],
    "afb": "I–II",
    "be": 5,
    "min": 8,
@@ -927,6 +1146,9 @@
    "thema": "Franck-Hertz",
    "kap": "q12",
    "op": "Erklären",
+   "ops": [
+    "Erklären"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
@@ -956,6 +1178,9 @@
    "thema": "Franck-Hertz",
    "kap": "q12",
    "op": "Einordnen",
+   "ops": [
+    "Einordnen"
+   ],
    "afb": "II",
    "be": 3,
    "min": 6,
@@ -981,6 +1206,9 @@
    "thema": "Röntgenstrahlung",
    "kap": "q12",
    "op": "Vergleichen",
+   "ops": [
+    "Vergleichen"
+   ],
    "afb": "II",
    "be": 4,
    "min": 7,
